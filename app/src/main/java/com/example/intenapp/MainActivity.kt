@@ -11,10 +11,6 @@ import com.example.intenapp.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
-    // 1. Bikin UI untuk MainActivity > 1 button untuk navigasi ke SecondActivity
-    // 2. Bikin UI untuk SecondActivity > 1 TextView menampilkan welocom ${name}
-    // 3. Gunakan intent untuk navigasi dan kirim data
-
     lateinit var binding: ActivityMainBinding
     companion object {
         const val EXTRA_NAME = "data_name"
@@ -29,14 +25,13 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         Log.d("MAINACTIVITY", "onCreate dipanggil")
 
-        // handle binding
         with(binding) {
             btnToSecondActivity.setOnClickListener {
                 var intentToSecondActivity = Intent(
                     this@MainActivity,
                     SecondActivity::class.java)
-                intentToSecondActivity.putExtra(MainActivity.EXTRA_NAME, "Sigit")
-                intentToSecondActivity.putExtra(MainActivity.EXTRA_ADDRESS, "Jl Kaliurang")
+                intentToSecondActivity.putExtra(MainActivity.EXTRA_NAME, "Alfiz")
+                intentToSecondActivity.putExtra(MainActivity.EXTRA_ADDRESS, "Prambanan")
                 startActivity(intentToSecondActivity)
             }
         }
